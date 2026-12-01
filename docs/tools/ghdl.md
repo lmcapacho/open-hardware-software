@@ -2,8 +2,8 @@
 
 <img src="https://ghdl.github.io/ghdl/_static/logo.png" alt="GHDL Logo" style="height: 96px;" />
 
-**Version:** 6.0.0  
-**Release Date:** 2026-03-07  
+**Version:** 6.1.0  
+**Release Date:** 2026-11-28  
 **License:** [GPL-2.0](https://github.com/ghdl/ghdl/blob/master/COPYING.md)  
 **Platforms:** Linux, Windows, macOS  
 
