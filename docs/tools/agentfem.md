@@ -2,8 +2,8 @@
 
 <img src="https://raw.githubusercontent.com/haoming-luo/agentfem/main/docs/assets/images/AgentFEM_logo_transparent.png" alt="AgentFEM Logo" style="height: 96px;" />
 
-**Version:** 0.5.0  
-**Release Date:** 2026-11-25  
+**Version:** 0.5.2  
+**Release Date:** 2026-12-05  
 **License:** [Apache-2.0](https://github.com/haoming-luo/agentfem/blob/main/LICENSE)  
 **Platforms:** Linux, macOS, Windows (WSL2)  
 

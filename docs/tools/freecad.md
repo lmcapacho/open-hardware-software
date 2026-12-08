@@ -1,9 +1,9 @@
 # FreeCAD
 
-<img src="https://www.freecad.org/svg/logo-freecad.svg" alt="FreeCAD Logo" style="height: 96px;" />
+<img src="https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/src/Gui/Icons/freecad.svg" alt="FreeCAD Logo" style="height: 96px;" />
 
-**Version:** 1.1.4  
-**Release Date:** 2026-09-28  
+**Version:** 26.3  
+**Release Date:** 2026-12-03  
 **License:** [LGPLv2+](https://wiki.freecad.org/License)  
 **Platforms:** Windows, Linux, macOS  
 
@@ -39,7 +39,7 @@ A parametric 3D modeler made primarily to design real-life objects of any size.
 
 ## 🖼️ Screenshot
 
-![Screenshot](https://www.freecad.org/images/cover-photo.avif)
+![Screenshot](https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/.github/images/partdesign.jpg)
 
 ---
 

@@ -2,8 +2,8 @@
 
 <img src="https://github.com/ra3xdh.png" alt="Qucs-S Logo" style="height: 96px;" />
 
-**Version:** 26.1.1  
-**Release Date:** 2026-04-26  
+**Version:** 26.2.0  
+**Release Date:** 2026-12-01  
 **License:** [GPL-2.0](https://github.com/ra3xdh/qucs_s/blob/master/COPYING)  
 **Platforms:** Linux, Windows, macOS, FreeBSD  
 
@@ -30,7 +30,7 @@ A Qt-based circuit design and simulation environment that combines the Qucs GUI 
 ## 🌐 Official Links
 
 - 🔗 Website: [https://ra3xdh.github.io/](https://ra3xdh.github.io/)
-- 📥 Download: [https://github.com/ra3xdh/qucs_s/releases/tag/26.1.1](https://github.com/ra3xdh/qucs_s/releases/tag/26.1.1)
+- 📥 Download: [https://github.com/ra3xdh/qucs_s/releases/tag/26.2.0](https://github.com/ra3xdh/qucs_s/releases/tag/26.2.0)
 - 📚 Documentation: [https://ra3xdh.github.io/](https://ra3xdh.github.io/)
 - 💻 Source Code: [https://github.com/ra3xdh/qucs_s](https://github.com/ra3xdh/qucs_s)
 

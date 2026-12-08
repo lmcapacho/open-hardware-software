@@ -38,7 +38,7 @@ An open-source Modelica-based environment for modeling, simulating, optimizing, 
 
 ## 🖼️ Screenshot
 
-![Screenshot](https://openmodelica.org/images/om.jpg)
+![Screenshot](https://raw.githubusercontent.com/OpenModelica/OpenModelica/master/OMEdit/OMEditLIB/Resources/icons/omedit_splashscreen.png)
 
 ---
 

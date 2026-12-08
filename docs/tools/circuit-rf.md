@@ -2,8 +2,8 @@
 
 <img src="https://raw.githubusercontent.com/potatobeanradio/circuitRF/main/docs/user/assets/img/circuitRF-logo-color.svg" alt="circuitRF Logo" style="height: 96px;" />
 
-**Version:** 1.9.8  
-**Release Date:** 2026-11-30  
+**Version:** 1.10.3  
+**Release Date:** 2026-12-06  
 **License:** [MIT](https://github.com/potatobeanradio/circuitRF/blob/main/LICENSE)  
 **Platforms:** Windows, Linux, macOS  
 
@@ -30,7 +30,7 @@ An open-source RF circuit and electromagnetic simulator with schematic and layou
 ## 🌐 Official Links
 
 - 🔗 Website: [https://potatobeanradio.github.io/circuitRF/](https://potatobeanradio.github.io/circuitRF/)
-- 📥 Download: [https://github.com/potatobeanradio/circuitRF/releases/tag/1.9.8](https://github.com/potatobeanradio/circuitRF/releases/tag/1.9.8)
+- 📥 Download: [https://github.com/potatobeanradio/circuitRF/releases/tag/1.10.3](https://github.com/potatobeanradio/circuitRF/releases/tag/1.10.3)
 - 📚 Documentation: [https://potatobeanradio.github.io/circuitRF/](https://potatobeanradio.github.io/circuitRF/)
 - 💻 Source Code: [https://github.com/potatobeanradio/circuitRF](https://github.com/potatobeanradio/circuitRF)
 
