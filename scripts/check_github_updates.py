@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 GITHUB_REPOSITORY = re.compile(r"^https?://(?:www\.)?github\.com/([^/]+)/([^/#?]+)", re.IGNORECASE)
 VERSION_IN_TAG = re.compile(r"\d+(?:[._-]\d+)+")
 NON_RELEASE_TAGS = {"continuous", "continuous_build", "latest", "nightly"}
+DEVELOPMENT_TAG = re.compile(r"(?:^|[._-])(alpha|beta|dev|nightly|preview|rc)\d*(?:$|[._-])", re.IGNORECASE)
 USER_AGENT = "open-hardware-software-release-checker/1.0"
 
 
@@ -60,6 +61,7 @@ def is_reviewable_release(release: dict, recorded_release_date: str) -> bool:
     return (
         not release.get("prerelease")
         and tag not in NON_RELEASE_TAGS
+        and not DEVELOPMENT_TAG.search(tag)
         and not tag.startswith("weekly-")
         and published_at[:10] > recorded_release_date
     )
