@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '31 6 * * 1'
   workflow_dispatch:
+  push:
+    paths:
+      - 'index.json'
+      - 'scripts/check_github_updates.py'
+      - '.github/workflows/check-github-updates.yml'
   pull_request:
     paths:
       - 'index.json'
