@@ -53,6 +53,9 @@ jobs:
             for (const error of report.errors) {
               lines.push(`- ${error.source || 'GitHub'} search failed for \`${error.topic}\`: ${error.message}`);
             }
+            for (const warning of report.warnings || []) {
+              lines.push(`- Warning: ${warning.source} search could not complete for \`${warning.topic}\`: ${warning.message}`);
+            }
             const body = lines.join('\n');
             if (report.candidates.length === 0 && report.errors.length === 0) {
               if (existing?.state === 'open') {

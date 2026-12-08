@@ -208,6 +208,7 @@ def main() -> int:
     cutoff = dt.datetime.now(dt.UTC) - dt.timedelta(days=ACTIVE_WITHIN_DAYS)
     candidates: dict[str, dict] = {}
     errors = []
+    warnings = []
 
     for topic in SEARCH_TOPICS:
         try:
@@ -258,7 +259,7 @@ def main() -> int:
         try:
             results = search_codeberg(term)
         except CodebergRateLimitError as error:
-            errors.append({"source": "Codeberg", "topic": "remaining queries", "message": str(error)})
+            warnings.append({"source": "Codeberg", "topic": "remaining queries", "message": str(error)})
             break
         except Exception as error:
             errors.append({"source": "Codeberg", "topic": term, "message": str(error)})
@@ -300,6 +301,7 @@ def main() -> int:
         "active_within_days": ACTIVE_WITHIN_DAYS,
         "candidates": ranked_candidates[:MAXIMUM_CANDIDATES],
         "errors": errors,
+        "warnings": warnings,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
