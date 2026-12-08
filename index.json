@@ -346,8 +346,8 @@
     "download_url": "https://www.freecad.org/downloads.php",
     "repository_url": "https://github.com/FreeCAD/FreeCAD",
     "documentation_url": "https://wiki.freecad.org/",
-    "screenshot_url": "https://www.freecad.org/images/cover-photo.avif",
-    "logo_url": "https://www.freecad.org/svg/logo-freecad.svg",
+    "screenshot_url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/.github/images/partdesign.jpg",
+    "logo_url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/src/Gui/Icons/freecad.svg",
     "tags": [
       "CAD",
       "3D modeling",
@@ -989,7 +989,7 @@
     "download_url": "https://openmodelica.org/download/",
     "repository_url": "https://github.com/OpenModelica/OpenModelica",
     "documentation_url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/",
-    "screenshot_url": "https://openmodelica.org/images/om.jpg",
+    "screenshot_url": "https://raw.githubusercontent.com/OpenModelica/OpenModelica/master/OMEdit/OMEditLIB/Resources/icons/omedit_splashscreen.png",
     "logo_url": "https://openmodelica.org/images/logo-small.svg",
     "tags": [
       "modelica",
