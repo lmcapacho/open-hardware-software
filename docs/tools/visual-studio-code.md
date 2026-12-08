@@ -2,8 +2,8 @@
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" alt="Visual Studio Code Logo" style="height: 96px;" />
 
-**Version:** 1.149.0  
-**Release Date:** 2026-12-02  
+**Version:** 1.149.1  
+**Release Date:** 2026-12-08  
 **License:** [MIT](https://github.com/microsoft/vscode/blob/main/LICENSE.txt)  
 **Platforms:** Windows, Linux, macOS  
 
