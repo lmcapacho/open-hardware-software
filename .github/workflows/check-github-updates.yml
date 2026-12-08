@@ -5,6 +5,8 @@ on:
     - cron: '31 6 * * 1'
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'index.json'
       - 'scripts/check_github_updates.py'

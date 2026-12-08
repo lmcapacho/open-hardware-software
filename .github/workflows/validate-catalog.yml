@@ -5,6 +5,8 @@ on:
     - cron: '17 6 * * 1'
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'index.json'
       - 'scripts/validate_catalog.py'

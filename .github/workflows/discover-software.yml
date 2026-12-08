@@ -4,11 +4,6 @@ on:
   schedule:
     - cron: '47 6 1 * *'
   workflow_dispatch:
-  push:
-    paths:
-      - 'index.json'
-      - 'scripts/discover_software.py'
-      - '.github/workflows/discover-software.yml'
 
 permissions:
   contents: read
