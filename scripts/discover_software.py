@@ -7,7 +7,10 @@ import argparse
 import datetime as dt
 import json
 import os
+import time
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -36,6 +39,27 @@ MINIMUM_STARS = 10
 MAXIMUM_CANDIDATES = 20
 ACTIVE_WITHIN_DAYS = 540
 USER_AGENT = "open-hardware-software-discovery/1.0"
+CODEBERG_RETRIES = 2
+CODEBERG_SEARCH_DELAY_SECONDS = 2
+CODEBERG_DEFAULT_RETRY_AFTER_SECONDS = 60
+
+
+class CodebergRateLimitError(RuntimeError):
+    """Raised when Codeberg keeps rejecting a request after the retry budget."""
+
+
+def retry_after_seconds(error: HTTPError) -> int:
+    value = error.headers.get("Retry-After")
+    if value:
+        try:
+            return max(1, int(value))
+        except ValueError:
+            try:
+                retry_at = parsedate_to_datetime(value)
+                return max(1, int((retry_at - dt.datetime.now(retry_at.tzinfo)).total_seconds()))
+            except (TypeError, ValueError):
+                pass
+    return CODEBERG_DEFAULT_RETRY_AFTER_SECONDS
 
 
 def github_request(url: str, token: str | None) -> dict:
@@ -76,10 +100,23 @@ def search_gitlab(term: str) -> list[dict]:
         return json.load(response)
 
 
+def codeberg_request(url: str) -> dict:
+    for attempt in range(CODEBERG_RETRIES + 1):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=30) as response:
+                return json.load(response)
+        except HTTPError as error:
+            if error.code != 429:
+                raise
+            if attempt == CODEBERG_RETRIES:
+                raise CodebergRateLimitError("HTTP 429: rate limit remained in effect after retries") from error
+            time.sleep(retry_after_seconds(error))
+    raise AssertionError("Codeberg retry loop exited unexpectedly")
+
+
 def search_codeberg(term: str) -> list[dict]:
     url = "https://codeberg.org/api/v1/repos/search?" + urlencode({"q": term, "limit": 20})
-    with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=30) as response:
-        return json.load(response).get("data", [])
+    return codeberg_request(url).get("data", [])
 
 
 def is_active(repository: dict, cutoff: dt.datetime) -> bool:
@@ -122,8 +159,7 @@ def gitlab_latest_release(project_id: int) -> dict | None:
 def codeberg_project(full_name: str) -> dict | None:
     url = f"https://codeberg.org/api/v1/repos/{full_name}"
     try:
-        with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=30) as response:
-            return json.load(response)
+        return codeberg_request(url)
     except Exception:
         return None
 
@@ -131,8 +167,7 @@ def codeberg_project(full_name: str) -> dict | None:
 def codeberg_latest_release(full_name: str) -> dict | None:
     url = f"https://codeberg.org/api/v1/repos/{full_name}/releases/latest"
     try:
-        with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=30) as response:
-            release = json.load(response)
+        release = codeberg_request(url)
     except Exception:
         return None
     if release.get("prerelease") or not release.get("published_at"):
@@ -217,9 +252,14 @@ def main() -> int:
                 continue
             add_candidate(candidates, repository, release, "GitLab", term)
 
-    for term in SEARCH_TERMS:
+    for term_index, term in enumerate(SEARCH_TERMS):
+        if term_index:
+            time.sleep(CODEBERG_SEARCH_DELAY_SECONDS)
         try:
             results = search_codeberg(term)
+        except CodebergRateLimitError as error:
+            errors.append({"source": "Codeberg", "topic": "remaining queries", "message": str(error)})
+            break
         except Exception as error:
             errors.append({"source": "Codeberg", "topic": term, "message": str(error)})
             continue
