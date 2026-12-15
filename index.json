@@ -1109,7 +1109,7 @@
     "download_url": "https://pypi.org/project/platformio/",
     "repository_url": "https://github.com/platformio/platformio-core",
     "documentation_url": "https://docs.platformio.org/",
-    "screenshot_url": "https://raw.githubusercontent.com/platformio/platformio-docs/develop/_static/images/home/pio-home-welcome.png",
+    "screenshot_url": "https://raw.githubusercontent.com/platformio/platformio-docs/develop/docs/get-started/img/pio-home-welcome.png",
     "logo_url": "https://github.com/platformio.png",
     "tags": [
       "embedded",
