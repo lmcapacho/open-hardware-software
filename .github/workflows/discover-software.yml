@@ -40,7 +40,8 @@ jobs:
             const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, state: 'all', per_page: 100
             });
-            const existing = issues.find(issue => issue.title === title && (issue.body?.includes(marker) || issue.body?.includes(legacyMarker)));
+            const managedIssues = issues.filter(issue => issue.body?.includes(marker) || issue.body?.includes(legacyMarker));
+            const existing = managedIssues.find(issue => issue.state === 'open') || managedIssues[0];
             const lines = [
               marker,
               `Searched GitHub, GitLab, and Codeberg for maintained, end-user circuit-simulation applications with an open-source license, at least ${report.minimum_stars} stars, activity during the last ${report.active_within_days} days, and a recent stable release.`,
