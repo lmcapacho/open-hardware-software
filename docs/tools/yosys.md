@@ -2,8 +2,8 @@
 
 <img src="https://github.com/YosysHQ.png" alt="Yosys Logo" style="height: 96px;" />
 
-**Version:** 0.71  
-**Release Date:** 2026-11-12  
+**Version:** 0.72  
+**Release Date:** 2026-12-15  
 **License:** [ISC](https://github.com/YosysHQ/yosys/blob/main/COPYING)  
 **Platforms:** Linux, Windows, macOS  
 

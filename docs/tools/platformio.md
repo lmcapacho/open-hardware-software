@@ -38,7 +38,7 @@ A cross-platform ecosystem for embedded development with project management, bui
 
 ## 🖼️ Screenshot
 
-![Screenshot](https://raw.githubusercontent.com/platformio/platformio-docs/develop/docs/get-started/img/pio-home-welcome.png)
+![Screenshot](https://raw.githubusercontent.com/platformio/platformio-docs/da2c9cec7f2de93f9c7c6f60ff20e229ebe5b461/docs/ide/img/pio-home-welcome.png)
 
 ---
 
