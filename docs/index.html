@@ -1,167 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Open Hardware & Software Repository</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Hardware &amp; Software Tools | Explore the catalog</title>
+  <meta name="description" content="Explore a curated catalog of open-source tools for electronics, hardware design, embedded development and simulation.">
+  <link rel="canonical" href="https://lmcapacho.github.io/open-hardware-software/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open Hardware &amp; Software Tools">
+  <meta property="og:description" content="A curated catalog of open-source tools for building, designing and exploring hardware.">
+  <meta property="og:url" content="https://lmcapacho.github.io/open-hardware-software/">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="js/catalog.js" defer></script>
 </head>
-<body class="section" x-data="app">
-
-  <div class="container">
-    <h1 class="title">Open Hardware & Software Tools</h1>
-
-    <!-- Search -->
-    <div class="columns is-variable is-4 mb-5">
-      <!-- Search box -->
-      <div class="column is-half">
-        <input class="input" type="text" placeholder="Search tools..." x-model="query" />
-      </div>
-
-      <!-- Category filter -->
-      <div class="column">
-        <div class="select is-fullwidth">
-          <select x-model="selectedCategory">
-            <template x-for="category in categories" :key="category">
-              <option x-text="category"></option>
-            </template>
-          </select>
-        </div>
-      </div>
-
-      <!-- Platform filter -->
-      <div class="column">
-        <div class="select is-fullwidth">
-          <select x-model="selectedPlatform">
-            <template x-for="platform in platforms" :key="platform">
-              <option x-text="platform"></option>
-            </template>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="columns is-variable is-4 mb-4">
-      <div class="column">
-        <div class="select is-fullwidth">
-          <select x-model="sortBy">
-            <option value="name-asc">Sort: Name (A-Z)</option>
-            <option value="name-desc">Sort: Name (Z-A)</option>
-            <option value="release-desc">Sort: Release date (newest)</option>
-            <option value="release-asc">Sort: Release date (oldest)</option>
-          </select>
-        </div>
-      </div>
-      <div class="column is-two-thirds">
-        <article class="message is-info">
-          <div class="message-body py-2">
-            <strong x-text="filteredTools.length"></strong> tools found
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <!-- Tool list -->
-    <div class="columns is-multiline">
-      <template x-for="tool in filteredTools" :key="tool.slug">
-        <div class="column is-one-third">
-          <div class="card">
-            <div class="card-content">
-              <div class="level is-mobile">
-                <div class="level-left">
-                  <p class="title is-5 mb-1" x-text="tool.name"></p>
-                </div>
-                <div class="level-right">
-                  <figure class="image is-64x64 ml-2">
-                    <img
-                      :src="tool._logoError ? fallbackLogo(tool.name) : tool.logo_url"
-                      :alt="tool.name + ' logo'"
-                      @error="tool._logoError = true"
-                      style="max-height: 64px; object-fit: contain;"
-                    >
-                  </figure>
-                </div>
-              </div>
-
-              <p class="subtitle is-6 mb-2" x-text="tool.category"></p>
-              <p x-text="tool.description"></p>
-            </div>
-            <footer class="card-footer">
-              <a class="card-footer-item" :href="tool.website" target="_blank">Website</a>
-              <a class="card-footer-item" :href="`tool.html?tool=${tool.slug}`">View details</a>
-            </footer>
-          </div>
-        </div>
-      </template>
-    </div>
-
-    <article class="message is-warning" x-show="!loading && filteredTools.length === 0">
-      <div class="message-body">
-        No tools match your current filters.
-      </div>
-    </article>
-  </div>
-
-  <script>
-    document.addEventListener('alpine:init', () => {
-      Alpine.data('app', () => ({
-        query: '',
-        selectedCategory: 'All',
-        selectedPlatform: 'All',
-        sortBy: 'name-asc',
-        loading: true,
-        tools: [],
-        get categories() {
-          const allCategories = this.tools.map(tool => tool.category);
-          return ['All', ...new Set(allCategories)];
-        },
-        get platforms() {
-          const allPlatforms = this.tools.flatMap(tool => tool.platforms || []);
-          return ['All', ...new Set(allPlatforms)];
-        },
-        get filteredTools() {
-          const q = this.query.toLowerCase();
-          const filtered = this.tools.filter(tool => {
-            const matchesText =
-              tool.name.toLowerCase().includes(q) ||
-              tool.description.toLowerCase().includes(q) ||
-              tool.tags.some(tag => tag.toLowerCase().includes(q));
-            const matchesCategory =
-              this.selectedCategory === 'All' || tool.category === this.selectedCategory;
-            const matchesPlatform =
-              this.selectedPlatform === 'All' ||
-              (tool.platforms || []).includes(this.selectedPlatform);
-            return matchesText && matchesCategory && matchesPlatform;
-          });
-
-          const sorted = [...filtered];
-          if (this.sortBy === 'name-asc') sorted.sort((a, b) => a.name.localeCompare(b.name));
-          if (this.sortBy === 'name-desc') sorted.sort((a, b) => b.name.localeCompare(a.name));
-          if (this.sortBy === 'release-desc') sorted.sort((a, b) => (b.release_date || '').localeCompare(a.release_date || ''));
-          if (this.sortBy === 'release-asc') sorted.sort((a, b) => (a.release_date || '').localeCompare(b.release_date || ''));
-          return sorted;
-        },
-        async init() {
-          try {
-            const res = await fetch('index.json');
-            this.tools = await res.json();
-          } finally {
-            this.loading = false;
-          }
-        },
-        fallbackLogo(name) {
-          const initials = (name || 'Tool')
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map(part => part[0].toUpperCase())
-            .join('');
-          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="100%" height="100%" fill="#f0f3f6"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#4a4a4a">${initials}</text></svg>`;
-          return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-        }
-      }));
-    });
-  </script>
-</body>
-</html>
+<body>
+<header class="site-header"><a class="brand" href="./"><span class="brand-mark">OH<span>+</span></span><span>OPEN HARDWARE<br><b>SOFTWARE TOOLS</b></span></a><nav><a class="header-link" href="#catalog">Explore catalog</a><a class="header-link" href="https://github.com/lmcapacho/open-hardware-software">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><div class="hero-inner"><p class="eyebrow">THE OPEN TOOL DIRECTORY <span> / </span> BUILT FOR BUILDERS</p><h1>Better tools.<br><em>More possibilities.</em></h1><p class="hero-copy">A curated catalog of open-source software for electronics, hardware design, embedded development and simulation.</p><a class="primary-button" href="#catalog">Explore the catalog <span aria-hidden="true">↘</span></a></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-cross">+</div><span class="art-label">DESIGN / BUILD / SHARE</span></div></section>
+<section class="catalog-section" id="catalog"><div class="section-heading"><div><p class="eyebrow">THE COLLECTION <span> / </span> OPEN SOURCE</p><h2>Find your next tool<span class="accent">.</span></h2><p>From the first sketch to a working system.</p></div><a class="contribute-link" href="https://github.com/lmcapacho/open-hardware-software/issues">Suggest a tool ↗</a></div>
+<form class="filters" id="filters" hidden><div class="search-wrap"><label for="search">Search the catalog</label><input id="search" type="search" placeholder="Name, topic, or keyword..."></div><div><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div><div><label for="platform">Platform</label><select id="platform"><option value="">All platforms</option></select></div><div><label for="sort">Sort by</label><select id="sort"><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="release-desc">Newest release</option><option value="release-asc">Oldest release</option></select></div><button class="reset-button" type="reset">Clear filters</button></form>
+<div class="results-bar"><p id="result-count" aria-live="polite">Explore all tools</p><span>CURATED FOR THE OPEN HARDWARE COMMUNITY</span></div><div class="tool-grid" id="tool-grid">
+<!-- CATALOG:START -->
+<!-- CATALOG:END -->
+</div><p class="empty-state" id="empty-state" hidden>No tools match these filters. Try a different search or clear the filters.</p></section>
+<section class="community"><div><p class="eyebrow">BUILD IT TOGETHER</p><h2>Know a tool that belongs here?</h2><p>This catalog grows with the open hardware community. Suggest a project or contribute directly on GitHub.</p></div><a class="primary-button light-button" href="https://github.com/lmcapacho/open-hardware-software">Contribute on GitHub ↗</a></section>
+</main><footer class="site-footer"><span>OPEN TOOLS. OPEN POSSIBILITIES.</span><a href="https://github.com/lmcapacho/open-hardware-software">View the source ↗</a></footer>
+</body></html>

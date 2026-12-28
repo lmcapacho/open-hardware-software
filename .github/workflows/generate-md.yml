@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.json'
       - 'scripts/generate_markdown.py'
+      - 'scripts/generate_site.py'
   workflow_dispatch:
 
 permissions:
@@ -26,11 +27,12 @@ jobs:
     - name: Run generator script
       run: |
         python scripts/generate_markdown.py
+        python scripts/generate_site.py
 
     - name: Commit and push updated Markdown files
       run: |
         git config user.name "github-actions"
         git config user.email "actions@github.com"
-        git add docs/tools/*.md README.md index.json docs/index.json
+        git add docs/tools/*.md docs/tools/*.html docs/index.html docs/sitemap.xml README.md index.json docs/index.json
         git diff --cached --quiet || git commit -m "Auto-generate or update Markdown files and README tool list"
         git push

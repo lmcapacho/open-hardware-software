@@ -1,45 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Open Hardware &amp; Software Repository</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-</head>
-<body class="section">
-
-  <div class="container">
-    <a href="index.html" class="button is-light mb-4">← Back to list</a>
-    <div id="content" class="content"></div>
-  </div>
-
-  <script type="module">
-    import { renderMarkdownFile } from "./js/markdown.js";
-
-    const params = new URLSearchParams(window.location.search);
-    const toolId = params.get('tool');
-    const path = `tools/${toolId}.md`;
-
-    renderMarkdownFile("content", path);
-
-    async function setPageTitle() {
-      if (!toolId) return;
-
-      try {
-        const response = await fetch("index.json");
-        if (!response.ok) throw new Error("Failed to load tool catalog");
-
-        const tools = await response.json();
-        const tool = tools.find((item) => item.slug === toolId);
-        if (tool) document.title = tool.name;
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    setPageTitle();
-  </script>
-
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Opening tool | Open Hardware &amp; Software Tools</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><main class="detail-layout"><p id="message">Opening the tool page...</p><a href="index.html#catalog">Back to catalog</a></main><script>
+const slug = new URLSearchParams(location.search).get('tool');
+if (slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) location.replace(`tools/${encodeURIComponent(slug)}.html`);
+else document.querySelector('#message').textContent = 'Tool not found. Browse the catalog instead.';
+</script><noscript><p>Enable JavaScript to open an old tool link, or browse the catalog above.</p></noscript></body></html>
