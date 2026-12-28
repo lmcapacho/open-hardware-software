@@ -64,3 +64,73 @@
   .logo-frame{position:absolute;top:20px;right:20px;width:60px;min-height:60px}
   .detail-intro>.eyebrow,.detail-hero h1{padding-right:70px}
 }
+
+/* Wide, image-led tool pages; the catalog remains the source of all content. */
+.detail-layout{max-width:1800px;padding:24px clamp(24px,4vw,72px) 80px}
+.detail-layout .back-link{margin-bottom:14px}
+.detail-showcase{display:grid;grid-template-columns:minmax(310px,.85fr) minmax(0,1.35fr);gap:18px;align-items:stretch}
+.detail-showcase .detail-hero{display:flex;margin:0;padding:clamp(30px,3.2vw,58px);background:#dfeadd;min-width:0}
+.detail-intro{max-width:none;width:100%}
+.identity-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:26px 0 20px}
+.identity-row h1{margin:0;font-size:clamp(42px,4.8vw,82px);line-height:1;min-width:0}
+.identity-row .logo-frame{position:static;width:92px;min-height:92px;flex:0 0 92px;padding:14px}
+.identity-row .detail-logo{width:64px;height:64px}
+.detail-description{font-size:clamp(16px,1.05vw,19px);max-width:44rem}
+.detail-actions{margin-top:28px}.detail-hero .pills{margin-top:30px}
+.detail-showcase .image-panel{margin:0;padding:clamp(22px,2.2vw,38px);display:flex;flex-direction:column;min-width:0;background:#fff}
+.image-panel .panel-heading{align-items:center;gap:16px}
+.image-panel .panel-heading h2{margin-bottom:18px}
+.image-hint{font-size:12px;font-weight:700;color:#41685b;white-space:nowrap}
+.image-frame{position:relative;flex:1;min-height:300px;padding:clamp(12px,1.5vw,24px);background:#eaf0e8;text-decoration:none;overflow:hidden}
+.image-frame:focus-visible{outline:3px solid #587c22;outline-offset:3px}
+.image-frame .screenshot{width:100%;max-height:520px;object-fit:contain;transition:transform .25s ease}
+.image-frame:hover .screenshot{transform:scale(1.015)}
+.image-expand{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:42px;height:42px;background:var(--deep);color:white;font-size:22px}
+.detail-grid{grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr);gap:18px}
+.features-panel{min-height:100%}
+.facts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.facts dt{grid-column:auto;margin-top:0;padding-top:16px;border-top:1px solid #416a5b}
+.facts dd{grid-column:auto;margin:0;padding:0 0 16px;border:0;text-align:right;overflow-wrap:anywhere}
+.image-dialog{width:min(96vw,1600px);max-width:none;max-height:94vh;border:0;padding:0;background:#102923;color:#fff;box-shadow:0 20px 80px #0007}
+.image-dialog::backdrop{background:rgba(7,20,17,.86)}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;font:700 11px var(--display);letter-spacing:.1em}
+.dialog-close{border:1px solid #739386;background:transparent;color:#fff;min-height:44px;padding:8px 14px;cursor:pointer;font-size:13px;letter-spacing:0}
+.dialog-close span{font-size:20px;margin-left:10px;vertical-align:middle}
+.dialog-close:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.dialog-image-wrap{overflow:auto;max-height:calc(94vh - 74px);padding:0 16px 16px;text-align:center}
+.dialog-image-wrap img{display:block;max-width:100%;height:auto;margin:auto}
+@media(max-width:900px){
+  .detail-showcase{grid-template-columns:1fr}
+  .detail-showcase .detail-hero{padding:28px}
+  .detail-grid{grid-template-columns:minmax(0,1fr) minmax(250px,.75fr)}
+  .image-frame{min-height:180px}
+}
+@media(max-width:700px){
+  .detail-layout{padding:18px 5% 48px}
+  .detail-showcase{gap:14px}
+  .detail-showcase .detail-hero{padding:24px 20px}
+  .detail-intro>.eyebrow,.detail-hero h1{padding-right:0}
+  .identity-row{margin:17px 0 14px;gap:12px}
+  .identity-row h1{font-size:clamp(32px,9vw,44px)}
+  .identity-row .logo-frame{position:static;width:60px;min-height:60px;flex-basis:60px;padding:8px}
+  .identity-row .detail-logo{width:44px;height:44px}
+  .detail-hero .pills{margin-top:20px}
+  .detail-grid{grid-template-columns:1fr;gap:0;margin-top:14px}
+  .image-hint{font-size:11px}
+  .dialog-bar{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.image-frame .screenshot{transition:none}}
+
+/* Let the catalog use large screens while keeping comfortable reading widths. */
+.catalog-page .site-header,
+.catalog-page .hero,
+.catalog-page .catalog-section,
+.catalog-page .community,
+.catalog-page .site-footer{max-width:none}
+.catalog-page .site-header,
+.catalog-page .catalog-section,
+.catalog-page .community,
+.catalog-page .site-footer{padding-left:clamp(24px,4vw,72px);padding-right:clamp(24px,4vw,72px)}
+.catalog-page .hero-inner{padding-left:clamp(24px,4vw,72px);padding-right:clamp(24px,4vw,72px)}
+@media(min-width:1500px){.catalog-page .tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:2100px){.catalog-page .tool-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
